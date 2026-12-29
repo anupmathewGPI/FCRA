@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Youth Meet on FCRA: register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5168,#a3abc4);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2ee,#2c3657);--blue:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--red:light-dark(#c0262d,#ff7a7f);--ok:light-dark(#0b7a3b,#5fd08f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,.sg{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.draft{background:#f2a600;color:#2b1d00;text-align:center;font-size:14px;font-weight:500;padding:6px 12px}
+.hero{background:var(--blue);color:#fff}
+.hero>div{max-width:1040px;margin:0 auto;padding:36px 16px 30px}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:2px 12px;font-size:13px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:0;font-weight:700}
+.hero p{margin:12px 0 0;color:#dbe3ff;font-size:17px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:15px}
+.meta b{display:block;font-size:12px;font-weight:500;color:#b9c7ff;text-transform:uppercase;letter-spacing:.04em}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.why h2{font-size:24px;margin:0 0 8px}
+.why ul{padding-left:20px;margin:8px 0 0}.why li{margin:6px 0}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.num{background:var(--zone);border-radius:10px;padding:12px}
+.num span{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:26px;line-height:1.1}
+.num small{color:var(--mut);font-size:13px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{font-size:24px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+.f{margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+label i{font-style:normal;color:var(--mut);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
+input:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.err{color:var(--red);font-size:13px;min-height:0;margin-top:4px}
+.err:empty{display:none}
+.photo{display:flex;gap:14px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:12px}
+.ph{width:76px;height:76px;border-radius:50%;background:var(--zone);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--mut);font-size:12px;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pick{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;cursor:pointer;font-weight:500}
+.photo input{position:absolute;width:1px;height:1px;opacity:0}
+.photo .hint{font-size:13px;color:var(--mut);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0 4px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.go{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;cursor:pointer;margin-top:10px}
+.go:hover{filter:brightness(1.1)}.go[aria-busy=true]{opacity:.7;cursor:wait}
+.small{font-size:12px;color:var(--mut);margin-top:10px}
+#done{display:none}
+#done.on{display:block}
+.okmsg{color:var(--ok);font-weight:600;font-size:18px;margin:0 0 6px}
+#cardimg{width:100%;border-radius:12px;display:block;margin:14px 0;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn2{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn2.p{background:var(--blue);color:#fff;border-color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:18px 16px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="draft" id="draftbar">Draft page: test mode. Registrations are not being saved yet.</div>
+<header class="hero"><div>
+  <span class="tag">Global Peace Initiative · Youth</span>
+  <h1 id="evName">Youth Meet on FCRA</h1>
+  <p>Young people, students and citizens coming together to understand the FCRA Amendment Bill 2026 and make our voice heard before Parliament decides.</p>
+  <div class="meta">
+    <div><b>Date</b><span id="evDate"></span></div>
+    <div><b>Time</b><span id="evTime"></span></div>
+    <div><b>Venue</b><span id="evVenue"></span></div>
+  </div>
+</div></header>
+
+<main>
+  <section class="why">
+    <h2>Why this meet</h2>
+    <p>The number of NGOs allowed to receive foreign donations has halved in ten years. The new Bill goes further. Come and learn what it means for schools, hospitals, relief work and minorities, and what young people can do about it.</p>
+    <div class="nums">
+      <div class="num"><span>14,466</span><small>FCRA NGOs still active</small></div>
+      <div class="num"><span>21,983</span><small>registrations cancelled</small></div>
+    </div>
+    <ul>
+      <li>Understand the Bill in simple words</li>
+      <li>Hear from leaders and legal experts</li>
+      <li>Join the youth campaign and the petition</li>
+    </ul>
+    <p class="small"><a href="/#timeline" style="color:var(--acc)">See the FCRA data →</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="regh">
+    <div id="formwrap">
+      <h2 id="regh">Register (RSVP)</h2>
+      <p class="sub">Takes one minute. You will get your ID card at the end.</p>
+      <form id="f" novalidate>
+        <div class="f"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" maxlength="60" aria-describedby="e-name"><div class="err" id="e-name" aria-live="polite"></div></div>
+        <div class="row">
+          <div class="f"><label for="dob">Date of birth</label><input type="date" id="dob" autocomplete="bday" aria-describedby="e-dob"><div class="err" id="e-dob" aria-live="polite"></div></div>
+          <div class="f"><label for="phone">Mobile (WhatsApp)</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit number" aria-describedby="e-phone"><div class="err" id="e-phone" aria-live="polite"></div></div>
+        </div>
+        <div class="f"><label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="80" aria-describedby="e-email"><div class="err" id="e-email" aria-live="polite"></div></div>
+        <div class="row">
+          <div class="f"><label for="city">City / town</label><input type="text" id="city" autocomplete="address-level2" maxlength="40" aria-describedby="e-city"><div class="err" id="e-city" aria-live="polite"></div></div>
+          <div class="f"><label for="state">State</label><select id="state" aria-describedby="e-state"><option value="">Select</option></select><div class="err" id="e-state" aria-live="polite"></div></div>
+        </div>
+        <div class="f"><label for="org">College / organisation <i>(optional)</i></label><input type="text" id="org" maxlength="60"></div>
+        <div class="f">
+          <label id="phl">Your photo <i>(for the ID card)</i></label>
+          <div class="photo">
+            <div class="ph" id="ph">No photo</div>
+            <div><label class="pick" for="photo" style="margin:0">Choose photo</label><input type="file" id="photo" accept="image/*" aria-labelledby="phl" aria-describedby="e-photo">
+              <div class="hint">A clear face photo. It stays on your phone and is only used to make your card.</div></div>
+          </div>
+          <div class="err" id="e-photo" aria-live="polite"></div>
+        </div>
+        <div class="chk" id="minorbox" hidden><input type="checkbox" id="minor" aria-describedby="e-minor"><label for="minor" style="font-weight:400;margin:0">I am under 18 and my parent or guardian knows about and agrees to my registration.</label></div>
+        <div class="err" id="e-minor" aria-live="polite"></div>
+        <div class="chk"><input type="checkbox" id="consent" aria-describedby="e-consent"><label for="consent" style="font-weight:400;margin:0">I agree that Global Peace Initiative may use these details to contact me about this event and the FCRA campaign. I can ask for them to be deleted at any time.</label></div>
+        <div class="err" id="e-consent" aria-live="polite"></div>
+        <button class="go" id="go" type="submit">Register and get my ID card</button>
+        <div class="err" id="e-send" aria-live="polite"></div>
+      </form>
+    </div>
+    <div id="done" aria-live="polite">
+      <p class="okmsg">You are registered.</p>
+      <p class="sub" style="margin:0">Your registration ID is <b id="rid"></b>. Download your card and bring it to the venue.</p>
+      <img id="cardimg" alt="Your event ID card">
+      <div class="btns"><button class="btn2 p" id="dl" type="button">Download ID card</button><button class="btn2" id="share" type="button">Share on WhatsApp</button><button class="btn2" id="again" type="button">Register someone else</button></div>
+    </div>
+  </section>
+</main>
+<footer>Global Peace Initiative · <a href="/">FCRA data explorer</a></footer>
+
+<script>
+{
+/* ===== SETTINGS: edit these ===== */
+const CONFIG = {
+  eventName: 'Youth Meet on FCRA',
+  date: 'To be announced',
+  time: 'To be announced',
+  venue: 'To be announced',
+  cardYear: '2027',
+  /* Google Form: paste the form's "formResponse" address and each question's entry number */
+  formAction: '',            /* e.g. https://docs.google.com/forms/d/e/XXXX/formResponse */
+  entries: { regId:'', name:'', dob:'', phone:'', email:'', city:'', state:'', org:'', minor:'' }
+};
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+$('evName').textContent = CONFIG.eventName; $('evDate').textContent = CONFIG.date; $('evTime').textContent = CONFIG.time; $('evVenue').textContent = CONFIG.venue;
+const live = !!CONFIG.formAction; if (live) $('draftbar').remove();
+
+const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry','Outside India'];
+STATES.forEach(s => $('state').add(new Option(s, s)));
+$('dob').max = new Date().toISOString().slice(0,10);
+
+let photo = null;
+const age = d => { const b = new Date(d), t = new Date(); let a = t.getFullYear()-b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+const setErr = (id, m) => { $('e-'+id).textContent = m || ''; const el = $(id); if (el && el.setAttribute) el.setAttribute('aria-invalid', m ? 'true' : 'false'); };
+['name','dob','phone','email','city','state','minor','consent'].forEach(id => $(id).addEventListener('input', () => setErr(id, '')));
+$('dob').addEventListener('change', () => { const v = $('dob').value; $('minorbox').hidden = !(v && age(v) < 18); });
+
+$('photo').addEventListener('change', e => {
+  setErr('photo','');
+  const file = e.target.files[0]; if (!file) return;
+  if (!/^image\//.test(file.type)) return setErr('photo','Please choose an image file.');
+  if (file.size > 15e6) return setErr('photo','That photo is too large. Choose one under 15 MB.');
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => { photo = img; const ph = $('ph'); ph.textContent = ''; const t = new Image(); t.src = url; t.alt = 'Your photo'; ph.appendChild(t); };
+  img.onerror = () => setErr('photo','Could not open that photo. Try a JPG or PNG.');
+  img.src = url;
+});
+
+function validate(){
+  let ok = true; const bad = (id,m) => { setErr(id,m); if (ok) { const el = $(id === 'photo' ? 'photo' : id); el.focus && el.focus(); } ok = false; };
+  const name = $('name').value.trim();
+  if (name.length < 2) bad('name','Enter your full name.');
+  const dob = $('dob').value;
+  if (!dob) bad('dob','Enter your date of birth.'); else { const a = age(dob); if (a < 13 || a > 100) bad('dob','Please check the date of birth (minimum age 13).'); }
+  const ph = $('phone').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+  if (!/^[6-9]\d{9}$/.test(ph)) bad('phone','Enter a valid 10-digit mobile number.');
+  const em = $('email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad('email','Enter a valid email address.');
+  if ($('city').value.trim().length < 2) bad('city','Enter your city or town.');
+  if (!$('state').value) bad('state','Select your state.');
+  if (!photo) bad('photo','Add a photo for your ID card.');
+  if (dob && age(dob) < 18 && !$('minor').checked) bad('minor','A parent or guardian must agree for under-18s.');
+  if (!$('consent').checked) bad('consent','Please tick to agree.');
+  return ok ? { name, dob, phone: ph, email: em, city: $('city').value.trim(), state: $('state').value, org: $('org').value.trim(), minor: dob && age(dob) < 18 ? 'Yes (guardian agreed)' : 'No' } : null;
+}
+
+function regId(){ const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(6)); return 'GPIY-' + CONFIG.cardYear.slice(-2) + '-' + Array.from(r, x => c[x % c.length]).join(''); }
+
+async function send(d){
+  if (!live) return;
+  const fd = new FormData();
+  for (const [k, entry] of Object.entries(CONFIG.entries)) if (entry && d[k] != null) fd.append(entry, d[k]);
+  await fetch(CONFIG.formAction, { method:'POST', mode:'no-cors', body: fd });
+}
+
+function wrap(ctx, text, max){ const w = text.split(/\s+/), lines = []; let l = ''; for (const x of w){ const t = l ? l+' '+x : x; if (ctx.measureText(t).width > max && l){ lines.push(l); l = x; } else l = t; } lines.push(l); return lines; }
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+async function makeCard(d){
+  try { await document.fonts.ready; } catch(e){}
+  const W = 1012, H = 638, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0,0,W,H);
+  x.fillStyle = '#1240e0'; x.fillRect(0,0,W,150);
+  x.fillStyle = '#0b2fb0'; x.fillRect(0,150,W,8);
+  x.fillStyle = '#ffffff'; x.font = '500 22px Inter, sans-serif'; x.fillText('GLOBAL PEACE INITIATIVE', 48, 56);
+  x.font = '700 44px "Space Grotesk", Inter, sans-serif'; x.fillText(CONFIG.eventName, 48, 112);
+  x.font = '600 20px Inter, sans-serif'; x.textAlign = 'right'; x.fillText(CONFIG.cardYear, W-48, 56); x.textAlign = 'left';
+  const px = 48, py = 196, ps = 280;
+  x.save(); rr(x,px,py,ps,ps*1.15,18); x.clip();
+  const ar = photo.width/photo.height, tr = ps/(ps*1.15); let sw, sh, sx, sy;
+  if (ar > tr){ sh = photo.height; sw = sh*tr; sx = (photo.width-sw)/2; sy = 0; } else { sw = photo.width; sh = sw/tr; sx = 0; sy = Math.max(0,(photo.height-sh)*0.3); }
+  x.drawImage(photo, sx, sy, sw, sh, px, py, ps, ps*1.15); x.restore();
+  x.strokeStyle = '#1240e0'; x.lineWidth = 4; rr(x,px,py,ps,ps*1.15,18); x.stroke();
+  const tx = 372, mw = W - tx - 48; let y = 236;
+  x.fillStyle = '#4a5168'; x.font = '500 18px Inter, sans-serif'; x.fillText('NAME', tx, y);
+  x.fillStyle = '#0b0d14'; x.font = '700 40px "Space Grotesk", Inter, sans-serif';
+  const nl = wrap(x, d.name.toUpperCase(), mw).slice(0,2); nl.forEach((l,i) => x.fillText(l, tx, y + 44 + i*44)); y += 44 + nl.length*44 + 14;
+  x.fillStyle = '#e8edff'; rr(x, tx, y-28, 172, 40, 20); x.fill(); x.fillStyle = '#1240e0'; x.font = '600 18px Inter, sans-serif'; x.fillText('YOUTH DELEGATE', tx+16, y-2); y += 50;
+  const field = (lab, val) => { x.fillStyle = '#4a5168'; x.font = '500 17px Inter, sans-serif'; x.fillText(lab, tx, y); x.fillStyle = '#0b0d14'; x.font = '600 24px Inter, sans-serif'; x.fillText(wrap(x, val, mw)[0], tx, y+30); y += 70; };
+  field('REGISTRATION ID', d.regId);
+  field('FROM', d.city + ', ' + d.state);
+  x.fillStyle = '#eef2ff'; x.fillRect(0, H-62, W, 62);
+  x.fillStyle = '#4a5168'; x.font = '500 18px Inter, sans-serif';
+  x.fillText(CONFIG.date === 'To be announced' ? 'Date and venue to be announced' : CONFIG.date + ' · ' + CONFIG.venue, 48, H-24);
+  x.textAlign = 'right'; x.fillText('globalpeace-fcra.vercel.app', W-48, H-24); x.textAlign = 'left';
+  return c.toDataURL('image/png');
+}
+
+let cardURL = '', last = null;
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); setErr('send','');
+  const d = validate(); if (!d) return;
+  const btn = $('go'); btn.setAttribute('aria-busy','true'); btn.disabled = true; btn.textContent = 'Registering…';
+  d.regId = regId();
+  try { await send(d); } catch(err){ setErr('send','Could not reach the server. Check your internet and try again.'); btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Register and get my ID card'; return; }
+  cardURL = await makeCard(d); last = d;
+  $('cardimg').src = cardURL; $('rid').textContent = d.regId;
+  $('formwrap').style.display = 'none'; $('done').classList.add('on'); $('done').scrollIntoView({behavior:'smooth', block:'start'});
+  btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Register and get my ID card';
+});
+$('dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = cardURL; a.download = 'ID-card-' + last.regId + '.png'; document.body.appendChild(a); a.click(); a.remove(); });
+$('share').addEventListener('click', async () => {
+  const msg = 'I registered for the ' + CONFIG.eventName + '. Register here: ' + location.origin + '/register';
+  try { const blob = await (await fetch(cardURL)).blob(), file = new File([blob], 'ID-card.png', {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text: msg}); return; } } catch(e){}
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+$('again').addEventListener('click', () => { $('f').reset(); photo = null; $('ph').textContent = 'No photo'; $('minorbox').hidden = true; $('done').classList.remove('on'); $('formwrap').style.display = ''; $('name').focus(); });
+}
+</script>
+</body>
+</html>
