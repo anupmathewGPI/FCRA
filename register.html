@@ -146,14 +146,16 @@ const CONFIG = {
   venue: 'To be announced',
   cardYear: '2027',
   /* Google Form: paste the form's "formResponse" address and each question's entry number */
-  formAction: '',            /* e.g. https://docs.google.com/forms/d/e/XXXX/formResponse */
-  entries: { regId:'', name:'', dob:'', phone:'', email:'', city:'', state:'', org:'', minor:'' }
+  draft: true,               /* true = shows the orange draft bar */
+  formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSfzJdXCFzCAEiEH6OTBuImPenDrJ155Apy0wr2XN7SPb5rOTw/formResponse',
+  entries: { regId:'entry.206922208', name:'entry.1929895207', dob:'entry.2054900742', phone:'entry.727314933', email:'entry.262188417', city:'entry.743716684', state:'entry.505674402', org:'entry.2001688093', minor:'entry.2007581697' }
 };
 /* ================================= */
 
 const $ = id => document.getElementById(id);
 $('evName').textContent = CONFIG.eventName; $('evDate').textContent = CONFIG.date; $('evTime').textContent = CONFIG.time; $('evVenue').textContent = CONFIG.venue;
-const live = !!CONFIG.formAction; if (live) $('draftbar').remove();
+const live = !!CONFIG.formAction;
+if (!CONFIG.draft) $('draftbar').remove(); else if (live) $('draftbar').textContent = 'Draft page: not announced yet. Registrations made here are saved.';
 
 const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry','Outside India'];
 STATES.forEach(s => $('state').add(new Option(s, s)));
