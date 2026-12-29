@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCRA NGOs in India: explorer</title>
+<meta name="claude:search" content="A clickable explorer of NGOs registered under India's Foreign Contribution (Regulation) Act. Click a figure, bar or state tile to drill down from India to a topic or a state, with a breadcrumb to step back. Shows active NGOs, foreign funds by state, donor country and religion, and Christian population by state from the 2011 census.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5168,#a3abc4);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d3dbf2,#262f4d);--blue:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--red:light-dark(#c0262d,#ff7a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--blue);color:#fff}
+.strip>div{max-width:1240px;margin:0 auto;padding:22px 16px 18px}
+.strip h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0}
+.strip p{margin:8px 0 0;color:#dbe3ff;font-size:15px;max-width:70ch}
+.crumbs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.crumbs nav{max-width:1240px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.crumbs button{background:none;border:0;padding:0 8px;min-height:44px;cursor:pointer;color:var(--acc);font-weight:500;border-radius:6px}
+.crumbs button:hover{background:var(--zone)}
+.crumbs span.sep{color:var(--mut)}
+.crumbs span.here{padding:0 8px;font-weight:600}
+.back{margin-left:auto}
+</style>
+<header class="strip"><div>
+  <h1>FCRA NGOs have halved in ten years, while foreign money has grown</h1>
+  <p>Click any figure, bar or state to drill down. The breadcrumb takes you back. Data: Ministry of Home Affairs to the Joint Parliamentary Committee (Sep 2026) and Census 2011.</p>
+</div></header>
+<div class="crumbs"><nav id="crumbs" aria-label="Breadcrumb"></nav></div>
+
+<style>
+.view{padding-top:20px}
+.lead{font-size:17px;max-width:70ch;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.kpi{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;cursor:pointer;min-height:44px}
+.kpi:hover{border-color:var(--acc)}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi .big{display:block;font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+.kpi em b{color:var(--red)}
+.kpi .go{display:block;font-size:13px;color:var(--acc);margin-top:6px;font-weight:500}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
+.panel h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.cap{color:var(--mut);font-size:14px;margin:0 0 12px;max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.two .panel{margin-top:16px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;background:none;border:0;padding:4px 0;text-align:left;min-height:36px;width:100%}
+.bar.click{cursor:pointer}.bar.click:hover .fill{filter:brightness(1.15)}
+.bar .lab{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .trk{background:var(--zone);border-radius:4px;height:22px;overflow:hidden}
+.bar .fill{background:var(--blue);height:100%;border-radius:4px}
+.bar.mute .fill{background:var(--mut);opacity:.45}
+.bar .val{font-size:14px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.note{border-left:4px solid var(--red);background:var(--zone);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:620px}
+.tile{aspect-ratio:1;border:0;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.15;padding:2px;color:var(--ink)}
+.tile b{font-family:"Space Grotesk",sans-serif;font-size:14px}
+.tile i{font-style:normal;font-weight:600;font-size:11px}
+.tile.top{outline:2px solid var(--ink);outline-offset:-2px}
+.tile.dark{color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--zone)}
+td.name button{background:none;border:0;padding:0;color:var(--acc);cursor:pointer;font-weight:500;min-height:32px;text-align:left}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{background:var(--zone);border-radius:10px;padding:14px}
+.fact small{display:block;color:var(--mut);font-size:13px}
+.fact .big{display:block;font-size:30px;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.fact .na{font-size:15px;color:var(--mut);font-family:Inter,sans-serif;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:0 14px;min-height:44px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--acc)}
+svg text{font:12px Inter,sans-serif;fill:var(--mut)}
+svg .v{fill:var(--ink);font-weight:600}
+details{margin-top:24px;font-size:14px;color:var(--mut)}
+details li{margin:4px 0}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}.tile{font-size:10px}.tile b{font-size:12px}.tile i{font-size:10px}}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<script>
+{
+const K = {active2026:14466, active2015:29022, active2021:22762, cancelled:21983, fc2425:22974, fc1516:17832, religious:5150};
+const NGOS = [["Tamil Nadu",2102],["Maharashtra",1578],["Karnataka",1355],["Delhi",1218],["Andhra Pradesh",1022],["Kerala",1013]];
+const FC = [["Delhi",5834],["Karnataka",3164],["Maharashtra",2385],["Tamil Nadu",2313]];
+const DONORS = [["USA",12113],["United Kingdom",2414],["Germany",1782],["Switzerland",733],["Singapore",669]];
+const REL = [["Christian associations",1345],["Hindu associations",328],["Non-religious (MHA term)",60],["Buddhist associations",51],["Muslim associations",19]];
+const CEN = [["Andhra Pradesh","AP",84580777,1129784,1.34],["Arunachal Pradesh","AR",1383727,418732,30.26],["Assam","AS",31205576,1165867,3.74],["Bihar","BR",104099452,129247,0.12],["Chhattisgarh","CG",25545198,490542,1.92],["Goa","GA",1458545,366130,25.10],["Gujarat","GJ",60439692,316178,0.52],["Haryana","HR",25351462,50353,0.20],["Himachal Pradesh","HP",6864602,12646,0.18],["Jharkhand","JH",32988134,1418608,4.30],["Karnataka","KA",61095297,1142647,1.87],["Kerala","KL",33406061,6141269,18.38],["Madhya Pradesh","MP",72626809,213282,0.29],["Maharashtra","MH",112374333,1080073,0.96],["Manipur","MN",2855794,1179043,41.29],["Meghalaya","ML",2966889,2213027,74.59],["Mizoram","MZ",1097206,956331,87.16],["Nagaland","NL",1978502,1739651,87.93],["Odisha","OD",41974218,1161708,2.77],["Punjab","PB",27743338,348230,1.26],["Rajasthan","RJ",68548437,96430,0.14],["Sikkim","SK",610577,60522,9.91],["Tamil Nadu","TN",72147030,4418331,6.12],["Tripura","TR",3673917,159882,4.35],["Uttar Pradesh","UP",199812341,356448,0.18],["Uttarakhand","UK",10086292,37781,0.37],["West Bengal","WB",91276115,658618,0.72],["Andaman and Nicobar Islands","AN",380581,80984,21.28],["Chandigarh","CH",1055450,8720,0.83],["Dadra and Nagar Haveli","DN",343709,5113,1.49],["Daman and Diu","DD",243247,2820,1.16],["Delhi","DL",16787941,146093,0.87],["Jammu and Kashmir","JK",12541302,35631,0.28],["Lakshadweep","LD",64473,317,0.49],["Puducherry","PY",1247953,78550,6.29]]
+  .map(([name,code,pop,chr,pct]) => ({name,code,pop,chr,pct,slug:'state-'+name.toLowerCase().replace(/[^a-z]+/g,'-')}));
+const POS = {JK:[2,0],CH:[0,1],PB:[1,1],HP:[2,1],UK:[3,1],SK:[5,1],AR:[7,1],RJ:[0,2],HR:[1,2],DL:[2,2],UP:[3,2],BR:[4,2],AS:[6,2],NL:[7,2],GJ:[0,3],MP:[1,3],CG:[2,3],JH:[3,3],WB:[4,3],ML:[5,3],MN:[7,3],DD:[0,4],DN:[1,4],MH:[2,4],OD:[3,4],TR:[5,4],MZ:[6,4],GA:[0,5],KA:[1,5],AP:[2,5],LD:[0,6],KL:[1,6],TN:[2,6],PY:[3,6],AN:[5,6]};
+
+const ngoOf = Object.fromEntries(NGOS), fcOf = Object.fromEntries(FC);
+const byName = Object.fromEntries(CEN.map(s => [s.name, s]));
+const n = v => Number(v).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a,b) => (Math.round(a/b*1000)/10).toFixed(1);
+const sum = a => a.reduce((t,[,v]) => t+v, 0);
+const decline = pct(K.active2015-K.active2026, K.active2015), growth = pct(K.fc2425-K.fc1516, K.fc1516);
+const indiaChr = CEN.reduce((t,s)=>t+s.chr,0), indiaPop = CEN.reduce((t,s)=>t+s.pop,0);
+
+const VIEWS = {
+  home: {title:'India', parent:null},
+  ngos: {title:'NGOs', parent:'home'},
+  money: {title:'Foreign money', parent:'home'},
+  religion: {title:'By religion', parent:'money'},
+  states: {title:'States', parent:'home'}
+};
+CEN.forEach(s => VIEWS[s.slug] = {title:s.name, parent:'states', state:s});
+
+function bars(rows, opt={}) {
+  const max = Math.max(...rows.map(r => r[1]));
+  return '<div class="bars">' + rows.map(([lab,v]) => {
+    const s = byName[lab], click = opt.link && s, mute = opt.mute && opt.mute(lab);
+    const inner = `<span class="lab">${esc(lab)}</span><span class="trk"><span class="fill" style="width:${(v/max*100).toFixed(1)}%"></span></span><span class="val">${opt.pre||''}${n(v)}</span>`;
+    return click ? `<button class="bar click${mute?' mute':''}" data-go="${s.slug}" aria-label="${esc(lab)}: ${n(v)}. Open state">${inner}</button>` : `<div class="bar${mute?' mute':''}">${inner}</div>`;
+  }).join('') + '</div>';
+}
+function shade(p){ if (p < 1) return 'color-mix(in srgb, var(--mut) 18%, transparent)'; const a = Math.min(1, 0.18 + Math.sqrt(p/90)*0.82); return `color-mix(in srgb, #1240e0 ${Math.round(a*100)}%, transparent)`; }
+function tiles(){
+  return '<div class="tiles" role="group" aria-label="States of India, shaded by Christian share of population">' + Array.from({length:7*8}, (_,i) => {
+    const x = i%8, y = Math.floor(i/8), s = CEN.find(c => POS[c.code] && POS[c.code][0]===x && POS[c.code][1]===y);
+    if (!s) return '<span></span>';
+    const top = ngoOf[s.name];
+    return `<button class="tile${top?' top':''}${s.pct>=30?' dark':''}" style="background:${shade(s.pct)}" data-go="${s.slug}" aria-label="${esc(s.name)}: ${s.pct}% Christian${top?', '+n(top)+' FCRA NGOs':''}" title="${esc(s.name)}"><b>${s.code}</b>${s.pct>=10?Math.round(s.pct):s.pct.toFixed(1)}%${top?`<i>${n(top)}</i>`:''}</button>`;
+  }).join('') + '</div><div class="legend"><span><i style="background:'+shade(0.5)+'"></i>under 1%</span><span><i style="background:'+shade(5)+'"></i>5%</span><span><i style="background:'+shade(25)+'"></i>25%</span><span><i style="background:'+shade(85)+'"></i>85%</span><span><i style="outline:2px solid var(--ink);outline-offset:-2px"></i>top-six FCRA state (number = active NGOs)</span></div>';
+}
+function trend(){
+  return '<svg id="trend" role="img" aria-label="Active FCRA NGOs: 29,022 in 2015, 22,762 at end 2021, 14,466 in Sep 2026" style="width:100%;height:220px;display:block"></svg>';
+}
+function drawTrend(){
+  const svg = document.getElementById('trend'); if (!svg) return;
+  const W = svg.clientWidth || 400, H = 220, m = {l:44,r:20,t:26,b:28};
+  const pts = [[2015,K.active2015,'2015'],[2021.99,K.active2021,'Dec 2021'],[2026.7,K.active2026,'Sep 2026']];
+  const X = t => m.l + (t-2015)/(2026.7-2015)*(W-m.l-m.r), Y = v => m.t + (1 - v/32000)*(H-m.t-m.b);
+  let g = '';
+  [0,10000,20000,30000].forEach(v => g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v/1000}k</text>`);
+  g += `<polyline fill="none" stroke="#1240e0" stroke-width="3" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+  pts.forEach((p,i) => g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#1240e0"/><text class="v" x="${X(p[0])}" y="${Y(p[1])-10}" text-anchor="${i===0?'start':i===2?'end':'middle'}">${n(p[1])}</text><text x="${X(p[0])}" y="${H-8}" text-anchor="${i===0?'start':i===2?'end':'middle'}">${p[2]}</text>`);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+
+const R = {
+  home: () => `
+    <p class="lead">Active FCRA-registered NGOs fell <b>${decline}%</b>, from ${n(K.active2015)} in 2015 to <b>${n(K.active2026)}</b>, while foreign money received rose <b>${growth}%</b> to ₹${n(K.fc2425)} crore in 2024-25.</p>
+    <div class="kpis">
+      <button class="kpi" data-go="ngos"><small>Active FCRA NGOs, Sep 2026</small><span class="big">${n(K.active2026)}</span><em><b>−${decline}%</b> vs ${n(K.active2015)} in 2015</em><span class="go">See the decline and the states →</span></button>
+      <button class="kpi" data-go="ngos"><small>Registrations cancelled so far</small><span class="big">${n(K.cancelled)}</span><em>Lost the right to receive foreign funds</em><span class="go">See NGOs →</span></button>
+      <button class="kpi" data-go="money"><small>Foreign money received, 2024-25</small><span class="big">₹${n(K.fc2425)} cr</span><em>+${growth}% vs ₹${n(K.fc1516)} cr in 2015-16</em><span class="go">By state and donor country →</span></button>
+      <button class="kpi" data-go="religion"><small>To religious associations, 2024-25</small><span class="big">₹${n(K.religious)} cr</span><em>Christian associations: ₹${n(REL[0][1])} cr</em><span class="go">By religion →</span></button>
+    </div>
+    <section class="panel"><h2>Christian population and FCRA NGOs, by state</h2>
+      <p class="cap">Each square is a state or union territory, placed roughly where it lies (not to scale). Shade = Christians as % of population (Census 2011). Click a state for its details.</p>
+      ${tiles()}
+      <div class="chips"><button class="chip" data-go="states">All states as a table →</button></div>
+    </section>`,
+  ngos: () => `
+    <p class="lead">There are <b>${n(K.active2026)}</b> active FCRA NGOs, half the ${n(K.active2015)} of 2015. ${n(K.cancelled)} registrations have been cancelled.</p>
+    <div class="two">
+      <section class="panel"><h2>Active NGOs have halved</h2><p class="cap">Three published counts</p>${trend()}</section>
+      <section class="panel"><h2>Where the NGOs are</h2><p class="cap">MHA named only the top six states. They hold ${pct(sum(NGOS),K.active2026)}% of all active FCRA NGOs. Click a state.</p>
+        ${bars(NGOS.concat([['Rest of India', K.active2026-sum(NGOS)]]), {link:true, mute:l=>l==='Rest of India'})}</section>
+    </div>`,
+  money: () => `
+    <p class="lead">Foreign contributions reached <b>₹${n(K.fc2425)} crore</b> in 2024-25. Delhi received the most; the USA gave the most.</p>
+    <div class="two">
+      <section class="panel"><h2>Where the money goes</h2><p class="cap">₹ crore received by state, 2024-25. MHA named the top four. Click a state.</p>
+        ${bars(FC.concat([['Rest of India', K.fc2425-sum(FC)]]), {link:true, pre:'₹', mute:l=>l==='Rest of India'})}</section>
+      <section class="panel"><h2>Where the money comes from</h2><p class="cap">₹ crore by donor country, 2024-25</p>
+        ${bars(DONORS.concat([['All other countries', K.fc2425-sum(DONORS)]]), {pre:'₹', mute:l=>l==='All other countries'})}</section>
+    </div>
+    <div class="chips"><button class="chip" data-go="religion">Funds by religion of the association →</button></div>`,
+  religion: () => `
+    <p class="lead">Christian associations received the largest share of the funds MHA itemised by religion: <b>₹${n(REL[0][1])} crore</b> in 2024-25.</p>
+    <section class="panel"><h2>Funds by type of association, 2024-25</h2><p class="cap">₹ crore, as itemised by MHA to the JPC</p>
+      ${bars(REL, {pre:'₹'})}
+      <div class="note">These categories add up to ₹${n(sum(REL))} crore. The same MHA presentation says ₹${n(K.religious)} crore went to religious associations, and elsewhere says Christian groups had "nearly three-fourths" of ₹1,841 crore. The figures do not reconcile; worth raising before the JPC.</div>
+      <p class="cap" style="margin-top:12px">MHA classifies funds, not organisations, by religion. There is no official count of Christian-run FCRA NGOs.</p>
+    </section>`,
+  states: () => `
+    <p class="lead">India had <b>${n(indiaChr)}</b> Christians in 2011, ${(indiaChr/indiaPop*100).toFixed(2)}% of the population. Click a state.</p>
+    <section class="panel"><h2>Christians and FCRA NGOs, by state and UT</h2><p class="cap">Census 2011, sorted by Christian share. NGO and funds figures exist only where MHA published them.</p>
+      <div class="scroll"><table><thead><tr><th>State / UT</th><th>Christian %</th><th>Christians</th><th>Population</th><th>Active NGOs</th><th>FC ₹ cr</th></tr></thead><tbody>
+      ${CEN.slice().sort((a,b)=>b.pct-a.pct).map(s => `<tr class="click" data-go="${s.slug}"><td class="name"><button data-go="${s.slug}">${esc(s.name)}</button></td><td>${s.pct.toFixed(2)}</td><td>${n(s.chr)}</td><td>${n(s.pop)}</td><td>${ngoOf[s.name]?n(ngoOf[s.name]):'—'}</td><td>${fcOf[s.name]?n(fcOf[s.name]):'—'}</td></tr>`).join('')}
+      </tbody></table></div></section>`,
+  state: (s) => {
+    const ng = ngoOf[s.name], fc = fcOf[s.name], rank = CEN.slice().sort((a,b)=>b.pct-a.pct).indexOf(s)+1;
+    const na = '<span class="na">not published by MHA</span>';
+    return `
+    <p class="lead"><b>${esc(s.name)}</b>: ${s.pct.toFixed(2)}% of people were Christian in 2011 (${n(s.chr)} of ${n(s.pop)}), ranking ${rank} of ${CEN.length} states and UTs.${ng ? ` It has <b>${n(ng)}</b> active FCRA NGOs, ${pct(ng,K.active2026)}% of India's total.` : ''}</p>
+    <div class="facts">
+      <div class="fact"><small>Christian share of population (2011)</small><span class="big">${s.pct.toFixed(2)}%</span></div>
+      <div class="fact"><small>Christians (2011)</small><span class="big">${n(s.chr)}</span></div>
+      <div class="fact"><small>Total population (2011)</small><span class="big">${n(s.pop)}</span></div>
+      <div class="fact"><small>Share of India's Christians</small><span class="big">${(s.chr/indiaChr*100).toFixed(1)}%</span></div>
+      <div class="fact"><small>Active FCRA NGOs (Sep 2026)</small><span class="big">${ng ? n(ng) : na}</span></div>
+      <div class="fact"><small>Foreign money received, 2024-25</small><span class="big">${fc ? '₹'+n(fc)+' cr' : na}</span></div>
+    </div>
+    ${fc ? `<p class="cap" style="margin-top:12px">That is ${pct(fc,K.fc2425)}% of all foreign contributions to Indian NGOs in 2024-25.</p>` : ''}
+    <div class="chips">${ng ? '<button class="chip" data-go="ngos">Compare NGO counts →</button>' : ''}${fc ? '<button class="chip" data-go="money">Compare funds →</button>' : ''}<button class="chip" data-go="states">All states →</button></div>`;
+  }
+};
+
+const app = document.getElementById('app'), crumbs = document.getElementById('crumbs');
+function render(){
+  const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home', v = VIEWS[id];
+  const chain = []; for (let k = id; k; k = VIEWS[k].parent) chain.unshift(k);
+  crumbs.innerHTML = chain.map((k,i) => i === chain.length-1 ? `<span class="here" aria-current="page">${esc(VIEWS[k].title)}</span>` : `<button data-go="${k}">${esc(VIEWS[k].title)}</button><span class="sep">›</span>`).join('')
+    + (v.parent ? `<button class="back" data-go="${v.parent}">← Back</button>` : '');
+  app.innerHTML = `<div class="view">${v.state ? R.state(v.state) : R[id]()}</div>
+    <details><summary>About these numbers</summary><ul>
+      <li>FCRA figures: Ministry of Home Affairs presentation to the Joint Parliamentary Committee on the FCRA Amendment Bill 2026, 18 Sep 2026, as reported by PTI (cancelled count as reported by IndiaCSR). MHA did not publish a full state-wise list.</li>
+      <li>The Dec 2021 count (22,762) is from The Tribune, the day before about 6,000 registrations lapsed.</li>
+      <li>Population: Census of India 2011, the latest full census. Andhra Pradesh is shown undivided. People served by NGOs are not published, so population is context, not "people affected".</li>
+    </ul></details>`;
+  drawTrend();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; const id = b.dataset.go; if (location.hash.slice(1) === id) render(); else location.hash = id; window.scrollTo({top:0}); });
+addEventListener('hashchange', render);
+const ro = new ResizeObserver(drawTrend); ro.observe(app);
+render();
+}
+</script>
+</body>
+</html>
