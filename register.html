@@ -225,7 +225,7 @@ async function makeCard(d){
   x.fillStyle = '#4a5168'; x.font = '500 18px Inter, sans-serif'; x.fillText('NAME', tx, y);
   x.fillStyle = '#0b0d14'; x.font = '700 40px "Space Grotesk", Inter, sans-serif';
   const nl = wrap(x, d.name.toUpperCase(), mw).slice(0,2); nl.forEach((l,i) => x.fillText(l, tx, y + 44 + i*44)); y += 44 + nl.length*44 + 14;
-  x.fillStyle = '#e8edff'; rr(x, tx, y-28, 172, 40, 20); x.fill(); x.fillStyle = '#1240e0'; x.font = '600 18px Inter, sans-serif'; x.fillText('YOUTH DELEGATE', tx+16, y-2); y += 50;
+  x.font = '600 18px Inter, sans-serif'; const pw = x.measureText('YOUTH DELEGATE').width + 36; x.fillStyle = '#e8edff'; rr(x, tx, y-28, pw, 40, 20); x.fill(); x.fillStyle = '#1240e0'; x.fillText('YOUTH DELEGATE', tx+18, y-2); y += 50;
   const field = (lab, val) => { x.fillStyle = '#4a5168'; x.font = '500 17px Inter, sans-serif'; x.fillText(lab, tx, y); x.fillStyle = '#0b0d14'; x.font = '600 24px Inter, sans-serif'; x.fillText(wrap(x, val, mw)[0], tx, y+30); y += 70; };
   field('REGISTRATION ID', d.regId);
   field('FROM', d.city + ', ' + d.state);
